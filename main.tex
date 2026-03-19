@@ -37,7 +37,7 @@
 
     % 开启中文摘要
     \zhabstract
-    随着大语言模型（LLM）在自然语言处理任务中的广泛应用，检索增强生成（RAG）系统因能够引入外部知识、提升生成质量而受到广泛关注。然而，RAG 机制在推理阶段引入了新的性能挑战：为整合检索得到的多段外部知识，模型通常需要处理更长且包含冗余信息的输入文本，使 Prefill 阶段计算开销显著增加；同时，现有 RAG 系统往往将检索结果作为一次性上下文注入，难以对已计算的 Prefill 中间结果进行有效复用，导致推理延迟上升，尤其在 Time to First Token（TTFT） 指标上表现明显。此外，现有研究多集中于检索与生成模型优化，对知识库层面的内容冗余问题关注不足，进一步加重了推理负担。
+    随着大语言模型（LLM）在自然语言处理任务中的广泛应用，检索增强生成（RAG）系统因能够引入外部知识、提升生成质量而受到广泛关注。然而，RAG 机制在推理阶段引入了新的性能挑战：为整合检索得到的多段外部知识，模型通常需要处理更长且包含冗余信息的输入文本，使 Prefill 阶段计算开销显著增加；同时，现有 RAG 系统往往将检索结果作为一次性上下文注入，难以对已计算的 Prefill 中间结果进行有效复用，导致推理延迟上升，尤其在首标记延迟（Time to First Token, TTFT）指标上表现明显。此外，现有研究多集中于检索与生成模型优化，对知识库层面的内容冗余问题关注不足，进一步加重了推理负担。
 
 针对上述问题，本文提出并实现了一种面向检索增强生成的高性能推理缓存系统，从数据与推理两个层面系统性优化 RAG 推理效率。具体而言：
 
@@ -47,7 +47,7 @@
 
 （3）构建显存、主存与磁盘三级缓存结构，并结合基于访问频率与前缀深度的替换策略，实现 KV Cache 的高效管理与持久化支持。
 
-实验结果表明，所提出的数据预处理方法可显著降低输入规模并减少平均与尾部 TTFT；KV Cache 复用在缓存规模增长情况下仍保持稳定的推理加速效果，且对生成质量影响有限；多级缓存机制在最差情况下（KV Cache 完全落盘）仍显著优于未启用缓存复用的基线系统。综上，本文提出的高性能缓存系统有效缓解了 RAG 推理阶段的 Prefill 冗余计算问题，为大规模 LLM 系统的高效部署提供了可行的工程化方案。
+实验结果表明，所提出的数据预处理方法可显著降低输入规模，并减少平均与尾部 TTFT；KV Cache 复用在缓存规模增长情况下仍保持稳定的推理加速效果，且对生成质量影响有限；多级缓存机制在最差情况下（KV Cache 完全落盘）仍显著优于未启用缓存复用的基线系统。综上，本文提出的高性能缓存系统有效缓解了 RAG 推理阶段的 Prefill 冗余计算问题，为大规模 LLM 系统的高效部署提供了可行的工程化方案。
 
     % 中文关键字
     \zhkeywords{检索增强生成；大语言模型；KV Cache；数据预处理；缓存系统}
@@ -58,11 +58,11 @@ With the wide adoption of large language models (LLMs) in natural language proce
 
 To address these issues, this thesis proposes and implements a high-performance inference caching system for RAG, optimizing RAG inference efficiency from both the data and inference perspectives. Specifically:
  
-(1) we propose an LLM-based data preprocessing method that automatically removes redundancy and rewrites knowledge texts into a more compact form, substantially reducing input tokens and lowering Prefill computation from the source; 
+(1) an LLM-based data preprocessing method is proposed to automatically remove redundancy and rewrite knowledge texts into a more compact form, substantially reducing input tokens and lowering Prefill computation from the source; 
  
- (2) we design a Trie-based KV Cache indexing structure that organizes and reorders retrieved knowledge chunks, enabling fragment-level reuse of knowledge-related KV Cache that is otherwise difficult to reuse in RAG settings; during generation, reusable KV Cache fragments are stitched and injected into the inference pipeline, accelerating inference and avoiding repeated Prefill computation; 
+ (2) a Trie-based KV Cache indexing structure is designed to organize and reorder retrieved knowledge chunks, enabling fragment-level reuse of knowledge-related KV Cache that is otherwise difficult to reuse in RAG settings; during generation, reusable KV Cache fragments are stitched and injected into the inference pipeline, thereby accelerating inference and avoiding repeated Prefill computation; 
  
- (3) we build a three-tier caching hierarchy across GPU memory, host memory, and disk, together with a replacement policy based on access frequency and prefix depth, to efficiently manage KV Cache and support persistence.
+ (3) a three-tier caching hierarchy across GPU memory, host memory, and disk is built, together with a replacement policy based on access frequency and prefix depth, to efficiently manage KV Cache and support persistence.
 
 Experimental results show that the proposed preprocessing method significantly reduces input size and improves both average and tail TTFT. KV Cache reuse provides stable inference speedups as cache capacity grows, with limited impact on generation quality. Even in the worst-case scenario where KV Cache is fully spilled to disk, the multi-level caching mechanism still substantially outperforms the baseline system without cache reuse. Overall, the proposed high-performance caching system effectively mitigates redundant Prefill computation in RAG inference, providing a practical engineering solution for efficient deployment of large-scale LLM systems.
 
@@ -171,7 +171,7 @@ RAG 的核心目标是在生成时引入外部知识以提升事实性与覆盖�
 
 第三章为总体架构，给出本文系统的整体设计与端到端工作流程。该章首先明确问题定义与优化目标，随后分别介绍离线预处理链路与在线推理链路的模块组成与数据流，并从数据侧优化、推理侧优化以及显存--主存--磁盘三级缓存体系三个方面阐述系统的总体方案。
 
-第四章为关键算法，详细描述本文方法的核心机制。该章首先介绍基于 LLM 的数据预处理去冗余与精炼重写流程，随后给出面向 RAG 的 KV Cache 片段级复用方法，包括基于前缀树的索引结构、chunk 重排算法以及 KV 片段拼接与写回更新机制，最后给出多级缓存管理中的替换策略与落盘支持方案。
+第四章为基于 LLM 的去冗余与精炼重写、Trie-KV 片段复用与多级缓存管理，详细描述本文方法的核心机制。该章首先介绍基于 LLM 的数据预处理去冗余与精炼重写流程，随后给出面向 RAG 的 KV Cache 片段级复用方法，包括基于前缀树的索引结构、chunk 重排算法以及 KV 片段拼接与写回更新机制，最后给出多级缓存管理中的替换策略与落盘支持方案。
 
 第五章为系统实现，从工程落地角度阐述系统各模块的实现细节。该章包括离线预处理流水线实现、Trie-KV 缓存子系统实现、三级缓存的工程实现与持久化支持，以及监控与日志记录等内容，说明本文方案如何与现有检索与推理框架集成并形成可复用闭环。
 
@@ -185,7 +185,7 @@ RAG 的核心目标是在生成时引入外部知识以提升事实性与覆盖�
 
 首先，本文所提出的缓存系统直接作用于 Transformer 模型的推理过程，其设计与实现高度依赖于对 Transformer 架构、自注意力机制以及推理阶段 Prefill 与 Decode 计算流程的理解\cite{vaswani2017attention,kwon2023efficient}。其次，在检索增强生成场景中，外部知识的组织方式、输入提示的构造方法以及上下文长度控制策略，均会对模型推理效率与缓存可复用性产生重要影响，因此有必要对提示工程与 RAG 系统的基本原理进行系统性梳理\cite{lewis2020retrieval}。此外，为实现 KV Cache 的高效管理与复用，本文还需要借鉴传统缓存系统在层级设计、替换策略及一致性管理方面的经典思想。
 
-基于上述考虑，本章将从模型推理机制、提示工程、检索增强生成系统以及缓存系统设计基础等方面，对本文后续研究所依赖的关键技术进行介绍与分析。通过对相关技术背景的系统梳理，为第三章的系统设计与实现以及第四章的实验分析奠定理论与工程基础。
+基于上述考虑，本章将从模型推理机制、提示工程、检索增强生成系统以及缓存系统设计基础等方面，对本文后续研究所依赖的关键技术进行介绍与分析。通过对相关技术背景的系统梳理，为第三章的总体架构设计、第四章的算法机制阐述、第五章的系统实现以及第六章的实验分析奠定理论与工程基础。
 
 \section{Transformer 架构与推理机制}
 近年来，大语言模型（Large Language Models, LLM）的快速发展使 Transformer 架构逐渐成为自然语言处理领域的事实标准。目前主流的大规模生成模型，如 GPT 系列、LLaMA 以及 Qwen 等，均基于 Transformer 架构构建。与传统循环神经网络（Recurrent Neural Network, RNN）及其变体（如 LSTM）相比，Transformer 通过引入自注意力机制（Self-Attention）完全摆脱了序列递归计算的限制，从而实现高度并行化的训练过程，并显著提升了模型对长距离依赖关系的建模能力。
@@ -437,7 +437,7 @@ RAG 架构在多个应用场景中展现出显著价值。通过引入外部知�
 \chapter{总体架构}
 随着大语言模型（Large Language Model, LLM）在问答、检索、写作与智能助手等应用中的快速落地，检索增强生成（Retrieval-Augmented Generation, RAG）因能够在推理阶段动态引入外部知识、提升生成内容的事实性与时效性而成为主流方案。然而，RAG 在工程部署中往往需要将多段检索证据拼接为长上下文输入，使 Transformer 推理的 Prefill 阶段计算与显存占用显著增加，并直接推高首标记延迟（Time to First Token, TTFT）。与此同时，不同请求的检索结果通常呈现“部分重叠、顺序可变”的结构特征，导致依赖完整前缀一致性的传统 KV Cache 复用机制难以稳定命中，从而产生大量重复 Prefill 计算。除此之外，知识库文本普遍存在格式噪声与语义冗余，也会进一步放大输入规模与推理开销。
 
-为系统性缓解上述瓶颈，本文提出并实现了一种面向 RAG 场景的高性能推理缓存系统，遵循“前置精炼、缓存复用、分级管理”的端到端优化思路：在离线阶段对知识文本进行去冗余与精炼重写以降低无效 token；在在线阶段通过基于前缀树索引的 KV Cache 缓存结构实现知识 chunk 对应中间态的片段级复用，并结合检索结果重排策略最大化可复用前缀；进一步构建显存—主存—磁盘三级缓存体系并配合替换策略与持久化机制，支撑高并发与大规模缓存管理。基于上述设计，本章将从问题与目标、端到端架构、离线/在线数据流以及多级缓存体系等角度给出系统总体方案，为后续关键算法与工程实现章节奠定基础。
+为系统性缓解上述瓶颈，本文提出并实现了一种面向 RAG 场景的高性能推理缓存系统，遵循“前置精炼、缓存复用、分级管理”的端到端优化思路：在离线阶段对知识文本进行去冗余与精炼重写以降低无效 token；在在线阶段通过基于前缀树索引的 KV Cache 缓存结构实现知识 chunk 对应中间态的片段级复用，并结合检索结果重排策略最大化可复用前缀；进一步构建显存—主存—磁盘三级缓存体系并配合替换策略与持久化机制，支撑高并发与大规模缓存管理。基于上述设计，本章将从问题与目标、端到端架构、离线/在线数据流以及多级缓存体系等角度给出系统总体方案，为后续算法机制与工程实现章节奠定基础。
 \section{问题定义与优化目标}
 本节首先对 RAG 推理阶段的性能问题进行归纳与抽象，并明确本文的优化目标与评价指标。不同于仅从检索效果或生成质量角度改进 RAG 的工作，本文聚焦于推理链路中占主导的 Prefill 计算冗余：一方面，检索证据的拼接会显著拉长输入序列，使 Prefill 的时间与资源开销随 token 数量近似线性增长；另一方面，跨请求检索结果的集合特性使输入前缀难以保持稳定一致，从而导致既有 KV Cache 难以复用，TTFT 在在线服务场景中尤为突出。基于此，本文将问题归结为“如何在不改变 RAG 基本范式与生成质量的前提下，减少重复 Prefill 计算并提升缓存复用效率”，并以 TTFT（平均与尾部）、端到端延迟、吞吐与资源占用等作为核心评价维度。
 \subsection{RAG 推理的 Prefill 冗余与 TTFT 瓶颈}
@@ -638,11 +638,11 @@ L = L_{\mathrm{sys}} + \sum_{j=1}^{k} L_{\mathrm{chunk},j} + L_{\mathrm{query}},
 
 \section{本章小结}
 
-本章围绕检索增强生成（RAG）推理阶段的性能瓶颈，给出了本文系统在总体层面的建模与架构设计。首先从 Prefill 冗余计算与 TTFT 延迟入手，明确了系统优化目标与评价维度；随后给出端到端的离线与在线链路：离线侧通过知识库去冗余精炼与一致口径的 \texttt{token\_count} 统计，降低输入规模并为后续缓存边界对齐提供基础；在线侧通过“检索--重排--KV 复用--生成--写回更新”的闭环，面向检索结果顺序不稳定的特点最大化可复用前缀长度，减少重复 Prefill 计算；最后提出显存、主存与磁盘的三级缓存体系，为 KV Cache 的可持续复用与资源可控管理提供工程支撑。上述总体设计为第 4 章的关键算法展开与第 5 章的系统实现细节提供了统一的结构框架，并为第 6 章的实验验证与性能分析奠定基础。
+本章围绕检索增强生成（RAG）推理阶段的性能瓶颈，给出了本文系统在总体层面的建模与架构设计。首先从 Prefill 冗余计算与 TTFT 延迟入手，明确了系统优化目标与评价维度；随后给出端到端的离线与在线链路：离线侧通过知识库去冗余精炼与一致口径的 \texttt{token\_count} 统计，降低输入规模并为后续缓存边界对齐提供基础；在线侧通过“检索--重排--KV 复用--生成--写回更新”的闭环，面向检索结果顺序不稳定的特点最大化可复用前缀长度，减少重复 Prefill 计算；最后提出显存、主存与磁盘的三级缓存体系，为 KV Cache 的可持续复用与资源可控管理提供工程支撑。上述总体设计为第 4 章的算法机制展开与第 5 章的系统实现细节提供了统一的结构框架，并为第 6 章的实验验证与性能分析奠定基础。
 
-\chapter{关键算法}
+\chapter{基于 LLM 的去冗余与精炼重写、Trie-KV 片段复用与多级缓存管理}
 
-本章围绕本文系统的三项核心优化给出关键算法与机制说明，分别对应：离线数据预处理的去冗余精炼流程、面向 RAG 场景的 KV Cache 片段级复用机制（Trie 索引、chunk 重排与 KV 片段拼接/写回），以及显存--主存--磁盘三级缓存体系下的替换策略。需要指出的是，本文方法在工程上强调与现有 RAG 流水线及主流推理框架的兼容性：数据预处理作为离线流水线执行；KV Cache 复用通过 \texttt{past\_key\_values} 接口完成注入与回收；多级缓存管理依赖统一的缓存索引结构与结点元信息完成分级存放与淘汰决策。
+本章围绕本文系统的三项核心优化给出核心算法与机制说明，分别对应：离线数据预处理的去冗余精炼流程、面向 RAG 场景的 KV Cache 片段级复用机制（Trie 索引、chunk 重排与 KV 片段拼接/写回），以及显存--主存--磁盘三级缓存体系下的替换策略。需要指出的是，本文方法在工程上强调与现有 RAG 流水线及主流推理框架的兼容性：数据预处理作为离线流水线执行；KV Cache 复用通过 \texttt{past\_key\_values} 接口完成注入与回收；多级缓存管理依赖统一的缓存索引结构与结点元信息完成分级存放与淘汰决策。
 
 \section{数据预处理：基于 LLM 的去冗余与精炼重写流程}
 
@@ -993,7 +993,7 @@ v^{*}=\arg\min_{v\in\mathcal{C}} \big(f(v),\; -d(v)\big),
 算法 \ref{alg:on-demand-load-v2} 体现了本文多级缓存的基本访问逻辑：上层未命中并不意味着无法复用，而是通过跨层恢复将 KV 片段重新带回可注入状态；同时通过容量阈值触发的替换机制保证回迁过程不会导致 GPU 层持续超限。若加载失败（例如落盘文件缺失或反序列化失败），系统应回退为不复用路径并执行完整 Prefill，以保证推理正确性与服务可用性。
 
 \section{本章小结}
-本章给出了本文系统的关键算法与机制：在数据侧通过离线去冗余与精炼重写降低输入规模，并通过分块与 token 统计为在线 KV 片段对齐提供一致边界；在推理侧通过 Trie 索引、候选约束下的最长链搜索与 chunk 重排提升可复用前缀长度，并通过 KV 片段拼接注入与按边界切片写回形成持续复用闭环；在缓存管理侧通过访问频率与前缀深度联合的替换策略支撑多级缓存体系下的容量控制与稳定运行。上述设计共同服务于减少 Prefill 冗余计算、降低 TTFT 并提升系统在大规模场景下的可部署性。
+本章给出了本文系统的核心算法与机制：在数据侧通过离线去冗余与精炼重写降低输入规模，并通过分块与 token 统计为在线 KV 片段对齐提供一致边界；在推理侧通过 Trie 索引、候选约束下的最长链搜索与 chunk 重排提升可复用前缀长度，并通过 KV 片段拼接注入与按边界切片写回形成持续复用闭环；在缓存管理侧通过访问频率与前缀深度联合的替换策略支撑多级缓存体系下的容量控制与稳定运行。上述设计共同服务于减少 Prefill 冗余计算、降低 TTFT 并提升系统在大规模场景下的可部署性。
 
 \chapter{系统实现}
 

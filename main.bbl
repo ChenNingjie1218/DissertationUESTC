@@ -1,0 +1,291 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\eprint}[2][]{\url{#2}}
+
+\bibitem{vaswani2017attention}
+Vaswani A, Shazeer N, Parmar N, et~al.
+\newblock Attention is all you need[J].
+\newblock Advances in neural information processing systems, 2017, 30.
+
+\bibitem{brown2020language}
+Brown T, Mann B, Ryder N, et~al.
+\newblock Language models are few-shot learners[J].
+\newblock Advances in neural information processing systems, 2020, 33: 1877--1901.
+
+\bibitem{kaplan2020scaling}
+Kaplan J, McCandlish S, Henighan T, et~al.
+\newblock Scaling laws for neural language models[J].
+\newblock arXiv preprint arXiv:2001.08361, 2020.
+
+\bibitem{hoffmann2022training}
+Hoffmann J, Borgeaud S, Mensch A, et~al.
+\newblock Training compute-optimal large language models[J].
+\newblock arXiv preprint arXiv:2203.15556, 2022.
+
+\bibitem{lewis2020retrieval}
+Lewis P, Perez E, Piktus A, et~al.
+\newblock Retrieval-augmented generation for knowledge-intensive nlp tasks[J].
+\newblock Advances in neural information processing systems, 2020, 33: 9459--9474.
+
+\bibitem{guu2020retrieval}
+Guu K, Lee K, Tung Z, et~al.
+\newblock Retrieval augmented language model pre-training[C].
+\newblock International conference on machine learning, PMLR, 2020: 3929--3938.
+
+\bibitem{dao2022flashattention}
+Dao T, Fu D, Ermon S, et~al.
+\newblock Flashattention: Fast and memory-efficient exact attention with io-awareness[J].
+\newblock Advances in neural information processing systems, 2022, 35: 16344--16359.
+
+\bibitem{kwon2023efficient}
+Kwon W, Li Z, Zhuang S, et~al.
+\newblock Efficient memory management for large language model serving with pagedattention[C].
+\newblock Proceedings of the 29th symposium on operating systems principles, 2023: 611--626.
+
+\bibitem{touvron2023llama}
+Touvron H, Martin L, Stone K, et~al.
+\newblock Llama 2: Open foundation and fine-tuned chat models[J].
+\newblock arXiv preprint arXiv:2307.09288, 2023.
+
+\bibitem{pope2023efficiently}
+Pope R, Douglas S, Chowdhery A, et~al.
+\newblock Efficiently scaling transformer inference[J].
+\newblock Proceedings of machine learning and systems, 2023, 5: 606--624.
+
+\bibitem{xiao2023efficient}
+Xiao G, Tian Y, Chen B, et~al.
+\newblock Efficient streaming language models with attention sinks[J].
+\newblock arXiv preprint arXiv:2309.17453, 2023.
+
+\bibitem{zhang2023h2o}
+Zhang Z, Sheng Y, Zhou T, et~al.
+\newblock H2o: Heavy-hitter oracle for efficient generative inference of large language models[J].
+\newblock Advances in Neural Information Processing Systems, 2023, 36: 34661--34710.
+
+\bibitem{liu2024lost}
+Liu N~F, Lin K, Hewitt J, et~al.
+\newblock Lost in the middle: How language models use long contexts[J].
+\newblock Transactions of the Association for Computational Linguistics, 2024, 12: 157--173.
+
+\bibitem{ji2023survey}
+Ji Z, Lee N, Frieske R, et~al.
+\newblock Survey of hallucination in natural language generation[J].
+\newblock ACM computing surveys, 2023, 55(12): 1--38.
+
+\bibitem{gao2023retrieval}
+Gao Y, Xiong Y, Gao X, et~al.
+\newblock Retrieval-augmented generation for large language models: A survey[J].
+\newblock arXiv preprint arXiv:2312.10997, 2023, 2(1): 32.
+
+\bibitem{li2023compressing}
+Li Y, Dong B, Guerin F, et~al.
+\newblock Compressing context to enhance inference efficiency of large language models[C].
+\newblock Proceedings of the 2023 conference on empirical methods in natural language processing, 2023: 6342--6353.
+
+\bibitem{jiang2023llmlingua}
+Jiang H, Wu Q, Lin C~Y, et~al.
+\newblock Llmlingua: Compressing prompts for accelerated inference of large language models[C].
+\newblock Proceedings of the 2023 conference on empirical methods in natural language processing, 2023: 13358--13376.
+
+\bibitem{yu2022orca}
+Yu G~I, Jeong J~S, Kim G~W, et~al.
+\newblock Orca: A distributed serving system for $\{$Transformer-Based$\}$ generative models[C].
+\newblock 16th USENIX symposium on operating systems design and implementation (OSDI 22), 2022: 521--538.
+
+\bibitem{gim2024prompt}
+Gim I, Chen G, Lee S~s, et~al.
+\newblock Prompt cache: Modular attention reuse for low-latency inference[J].
+\newblock Proceedings of Machine Learning and Systems, 2024, 6: 325--338.
+
+\bibitem{hooper2024kvquant}
+Hooper C, Kim S, Mohammadzadeh H, et~al.
+\newblock Kvquant: Towards 10 million context length llm inference with kv cache quantization[J].
+\newblock Advances in Neural Information Processing Systems, 2024, 37: 1270--1303.
+
+\bibitem{liu2024kivi}
+Liu Z, Yuan J, Jin H, et~al.
+\newblock Kivi: A tuning-free asymmetric 2bit quantization for kv cache[J].
+\newblock arXiv preprint arXiv:2402.02750, 2024.
+
+\bibitem{kang2024gear}
+Kang H, Zhang Q, Kundu S, et~al.
+\newblock Gear: An efficient error reduction framework for kv cache compression in llm inference[C].
+\newblock Proc. NeurIPS, vol. 262, 2024: 305--321.
+
+\bibitem{li2025commvq}
+Li J, Zhang Y, Hassan M~Y, et~al.
+\newblock Commvq: Commutative vector quantization for kv cache compression[J].
+\newblock arXiv preprint arXiv:2506.18879, 2025.
+
+\bibitem{chang2025palu}
+Chang C~C, Lin W~C, Lin C~Y, et~al.
+\newblock Palu: Kv-cache compression with low-rank projection[C].
+\newblock The Thirteenth International Conference on Learning Representations, 2025: 1--18.
+
+\bibitem{sheng2023flexgen}
+Sheng Y, Zheng L, Yuan B, et~al.
+\newblock Flexgen: High-throughput generative inference of large language models with a single gpu[C].
+\newblock International Conference on Machine Learning, PMLR, 2023: 31094--31116.
+
+\bibitem{10938426}
+Li B, Jiang Y, Gadepally V, et~al.
+\newblock Llm inference serving: Survey of recent advances and opportunities[C].
+\newblock 2024 IEEE High Performance Extreme Computing Conference (HPEC), 2024: 1-8.
+
+\bibitem{karpukhin2020dense}
+Karpukhin V, Oguz B, Min S, et~al.
+\newblock Dense passage retrieval for open-domain question answering.[C].
+\newblock EMNLP (1), 2020: 6769--6781.
+
+\bibitem{izacard2021leveraging}
+Izacard G, Grave E.
+\newblock Leveraging passage retrieval with generative models for open domain question answering[C].
+\newblock Proceedings of the 16th conference of the european chapter of the association for computational linguistics: main volume, 2021: 874--880.
+
+\bibitem{chen2024benchmarking}
+Chen J, Lin H, Han X, et~al.
+\newblock Benchmarking large language models in retrieval-augmented generation[C].
+\newblock Proceedings of the AAAI Conference on Artificial Intelligence, vol.~38, 2024: 17754--17762.
+
+\bibitem{chan2025don}
+Chan B~J, Chen C~T, Cheng J~H, et~al.
+\newblock Don't do rag: When cache-augmented generation is all you need for knowledge tasks[C].
+\newblock Companion Proceedings of the ACM on Web Conference 2025, 2025: 893--897.
+
+\bibitem{wu2026rac}
+Wu Y, Xu Z, Ni W, et~al.
+\newblock Rac: Relation-aware cache replacement for large language models[J].
+\newblock arXiv preprint arXiv:2602.21547, 2026.
+
+\bibitem{kim2025kvzip}
+Kim J~H, Kim J, Kwon S, et~al.
+\newblock Kvzip: Query-agnostic kv cache compression with context reconstruction[J].
+\newblock arXiv preprint arXiv:2505.23416, 2025.
+
+\bibitem{liu2023pre}
+Liu P, Yuan W, Fu J, et~al.
+\newblock Pre-train, prompt, and predict: A systematic survey of prompting methods in natural language processing[J].
+\newblock ACM computing surveys, 2023, 55(9): 1--35.
+
+\bibitem{chung2024scaling}
+Chung H~W, Hou L, Longpre S, et~al.
+\newblock Scaling instruction-finetuned language models[J].
+\newblock Journal of Machine Learning Research, 2024, 25(70): 1--53.
+
+\bibitem{wei2021finetuned}
+Wei J, Bosma M, Zhao V~Y, et~al.
+\newblock Finetuned language models are zero-shot learners[J].
+\newblock arXiv preprint arXiv:2109.01652, 2021.
+
+\bibitem{wei2022chain}
+Wei J, Wang X, Schuurmans D, et~al.
+\newblock Chain-of-thought prompting elicits reasoning in large language models[J].
+\newblock Advances in neural information processing systems, 2022, 35: 24824--24837.
+
+\bibitem{kojima2022large}
+Kojima T, Gu S~S, Reid M, et~al.
+\newblock Large language models are zero-shot reasoners[J].
+\newblock Advances in neural information processing systems, 2022, 35: 22199--22213.
+
+\bibitem{wang2022self}
+Wang X, Wei J, Schuurmans D, et~al.
+\newblock Self-consistency improves chain of thought reasoning in language models[J].
+\newblock arXiv preprint arXiv:2203.11171, 2022.
+
+\bibitem{yao2023tree}
+Yao S, Yu D, Zhao J, et~al.
+\newblock Tree of thoughts: Deliberate problem solving with large language models[J].
+\newblock Advances in neural information processing systems, 2023, 36: 11809--11822.
+
+\bibitem{yao2022react}
+Yao S, Zhao J, Yu D, et~al.
+\newblock React: Synergizing reasoning and acting in language models[C].
+\newblock The eleventh international conference on learning representations, 2022: 1--18.
+
+\bibitem{shin2020autoprompt}
+Shin T, Razeghi Y, Logan~IV R~L, et~al.
+\newblock Autoprompt: Eliciting knowledge from language models with automatically generated prompts[J].
+\newblock arXiv preprint arXiv:2010.15980, 2020.
+
+\bibitem{lester2021power}
+Lester B, Al-Rfou R, Constant N.
+\newblock The power of scale for parameter-efficient prompt tuning[C].
+\newblock Proceedings of the 2021 conference on empirical methods in natural language processing, 2021: 3045--3059.
+
+\bibitem{li2021prefix}
+Li X~L, Liang P.
+\newblock Prefix-tuning: Optimizing continuous prompts for generation[C].
+\newblock Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing (Volume 1: Long Papers), 2021: 4582--4597.
+
+\bibitem{khattab2023dspy}
+Khattab O, Singhvi A, Maheshwari P, et~al.
+\newblock Dspy: Compiling declarative language model calls into self-improving pipelines, 2023[J].
+\newblock URL https://arxiv. org/abs/2310.03714, 2023, 3.
+
+\bibitem{gao2023precise}
+Gao L, Ma X, Lin J, et~al.
+\newblock Precise zero-shot dense retrieval without relevance labels[C].
+\newblock Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), 2023: 1762--1777.
+
+\bibitem{borgeaud2022improving}
+Borgeaud S, Mensch A, Hoffmann J, et~al.
+\newblock Improving language models by retrieving from trillions of tokens[C].
+\newblock International conference on machine learning, PMLR, 2022: 2206--2240.
+
+\bibitem{es2024ragas}
+Es S, James J, Anke L~E, et~al.
+\newblock Ragas: Automated evaluation of retrieval augmented generation[C].
+\newblock Proceedings of the 18th conference of the european chapter of the association for computational linguistics: system demonstrations, 2024: 150--158.
+
+\bibitem{saad2024ares}
+Saad-Falcon J, Khattab O, Potts C, et~al.
+\newblock Ares: An automated evaluation framework for retrieval-augmented generation systems[C].
+\newblock Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers), 2024: 338--354.
+
+\bibitem{izacard2022few}
+Izacard G, Lewis P, Lomeli M, et~al.
+\newblock Few-shot learning with retrieval augmented language models[J].
+\newblock arXiv preprint arXiv:2208.03299, 2022, 1(2): 4.
+
+\bibitem{tanenbaum2009modern}
+Tanenbaum A.
+\newblock Modern operating systems[M].
+\newblock Pearson Education, Inc.,, 2009.
+
+\bibitem{hennessy2011computer}
+Hennessy J~L, Patterson D~A.
+\newblock Computer architecture: a quantitative approach[M].
+\newblock Elsevier, 2011.
+
+\bibitem{megiddo2004arc}
+Megiddo N, Modha D~S.
+\newblock Arc: A self-tuning, low overhead replacement cache[J].
+\newblock Proceedings of the 2nd USENIX Conference on File and Storage Technologies, 2004: 115--130.
+
+\bibitem{sorin2011primer}
+Sorin D, Hill M, Wood D.
+\newblock A primer on memory consistency and cache coherence[M].
+\newblock Morgan \& Claypool Publishers, 2011.
+
+\bibitem{wang2021milvus}
+Wang J, Yi X, Guo R, et~al.
+\newblock Milvus: A purpose-built vector data management system[C].
+\newblock Proceedings of the 2021 international conference on management of data, 2021: 2614--2627.
+
+\bibitem{he2024deferred}
+He Y, Lu Y, Alonso G.
+\newblock Deferred continuous batching in resource-efficient large language model serving[C].
+\newblock Proceedings of the 4th Workshop on Machine Learning and Systems, 2024: 98--106.
+
+\bibitem{leviathan2023fast}
+Leviathan Y, Kalman M, Matias Y.
+\newblock Fast inference from transformers via speculative decoding[C].
+\newblock International Conference on Machine Learning, PMLR, 2023: 19274--19286.
+
+\bibitem{cai2024medusa}
+Cai T, Li Y, Geng Z, et~al.
+\newblock Medusa: Simple llm inference acceleration framework with multiple decoding heads[J].
+\newblock arXiv preprint arXiv:2401.10774, 2024.
+
+\end{thebibliography}

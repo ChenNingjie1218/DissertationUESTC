@@ -1,0 +1,8 @@
+@theme university;
+
+section {
+  background-image: url("../fig/uestclogo.pdf");
+  background-repeat: no-repeat;
+  background-position: 96% 4%;
+  background-size: 80px;
+}

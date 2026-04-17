@@ -1,9 +1,10 @@
 % !TEX Program = xelatex
-\documentclass[print, promaster, vlined]{DissertUESTC}
+
+\documentclass[nonprint, promaster, vlined, review]{DissertUESTC}
 % \raggedbottom
 \begin{document}
 %	\uestccover[<学院名称排版风格>]{<论文题目>}{<学科专业>}{<学号>}{<作者姓名>}{<指导教师>}{<教师职称>}{<学院>} % 单学位学士、研究生通用
-    \uestccover{面向检索增强生成的高性能推理缓存系统}
+    \uestccover[par]{面向检索增强生成的高性能推理缓存系统}
 				{电子信息}
 				{202352080412}
 				{陈宁杰}
@@ -32,8 +33,11 @@
     
 % 英文扉页，仅研究生用
     % \uestcentitlepage{<文题>}{<专业>}{<学号>}{<作者>}{<导师>}{<副导师>}{<学院>}，若无副导师，则将“<副导师>”参数留空即可
-    \uestcentitlepage{A High-Performance Inference Caching System for Retrieval-Augmented Generation}{Electronic Information}{202352080412}{Ningjie Chen}{Prof.Hancong Duan}{}{School of Computer Science and
- Engineering(School of Cyberspace Security)}  
+    \uestcentitlepage{A High-Performance Inference Caching System for Retrieval-Augmented Generation}{Electronic Information}{202352080412}{Ningjie Chen}{Prof. Hancong Duan}{}{School of Computer Science and Engineering(School of Cyber Security)}  
+
+ % 独创性声明：[<签名宽度>]{<日期>}{<作者签名图片1>}[<作者签名图片2 默认值为作者签名图片1>]{<导师签名图片>}，仅研究生用
+    \declaration[3cm]{2026年03月13日}{}[]{}
+
 
     % 开启中文摘要
     \zhabstract
@@ -1896,7 +1900,7 @@ KV Cache 复用跳过的是“相同前缀输入”对应的 Prefill 计算，�
     未来可在更大规模并发、更长时间运行、更复杂任务类型以及多模型/多租户场景下验证本文方案的稳定性，并进一步完善监控与可复现工具链，提升工程可用性。
 \end{itemize}
 
-
+\acknowledgement
 
 \bibliography{ref}
 
